@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Wedding of Aditya &amp; Nabila</title>
+  <meta name="description" content="Undangan pernikahan digital Aditya & Nabila">
+  <meta name="theme-color" content="#35483B">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Ornamen daun (dipakai berulang) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="branch" viewBox="0 0 220 70">
+        <path d="M4 38 C55 8 120 62 216 30" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M34 28 q6 -16 22 -12 q-4 14 -22 12z" fill="currentColor" opacity=".55"/>
+        <path d="M62 40 q6 16 22 12 q-4 -14 -22 -12z" fill="currentColor" opacity=".4"/>
+        <path d="M96 44 q8 -16 24 -10 q-6 14 -24 10z" fill="currentColor" opacity=".55"/>
+        <path d="M128 40 q6 16 22 12 q-4 -14 -22 -12z" fill="currentColor" opacity=".4"/>
+        <path d="M158 30 q8 -16 24 -10 q-6 14 -24 10z" fill="currentColor" opacity=".55"/>
+        <circle cx="198" cy="30" r="3" fill="#C7A66A"/>
+        <circle cx="10" cy="37" r="2.4" fill="#C7A66A"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. COVER -->
+  <section id="cover" class="cover">
+    <div class="cover__bg" id="coverBg"></div>
+    <svg class="orn orn--tl"><use href="#branch"/></svg>
+    <svg class="orn orn--br"><use href="#branch"/></svg>
+
+    <div class="cover__arch">
+      <p class="cover__small">The Wedding of</p>
+      <h1 class="cover__names"><span data-text="groom.nick"></span><em>&amp;</em><span data-text="bride.nick"></span></h1>
+      <p class="cover__date" data-text="dateShort"></p>
+
+      <div class="cover__guest">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <strong id="guestName">Tamu Undangan</strong>
+      </div>
+
+      <button class="btn btn--gold" id="openBtn" type="button">Buka Undangan</button>
+    </div>
+  </section>
+
+  <!-- Musik & toast -->
+  <button class="music" id="musicBtn" type="button" aria-label="Putar atau jeda musik" hidden>
+    <svg viewBox="0 0 24 24" class="music__play"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+    <svg viewBox="0 0 24 24" class="music__pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main id="main">
+
+    <!-- 2. HERO -->
+    <section id="home" class="hero">
+      <div class="hero__bg" id="heroBg"></div>
+      <div class="hero__content reveal">
+        <p class="script-note">Kami akan menikah</p>
+        <h2 class="hero__names">
+          <span data-text="groom.nick"></span>
+          <em>&amp;</em>
+          <span data-text="bride.nick"></span>
+        </h2>
+        <p class="hero__date" data-text="dateLong"></p>
+        <p class="hero__sub">Dengan penuh syukur, kami mengundang Anda<br>untuk menjadi saksi awal perjalanan kami.</p>
+      </div>
+      <a href="#quote" class="scroll-hint" aria-label="Gulir ke bawah"><span></span></a>
+    </section>
+
+    <!-- 3. QUOTE -->
+    <section id="quote" class="section section--white quote">
+      <svg class="orn orn--center reveal"><use href="#branch"/></svg>
+      <blockquote class="reveal">
+        <p>“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+        <cite>QS. Ar-Rum: 21</cite>
+      </blockquote>
+      <svg class="orn orn--center orn--flip reveal"><use href="#branch"/></svg>
+    </section>
+
+    <!-- 4. PROFIL MEMPELAI -->
+    <section id="mempelai" class="section">
+      <h2 class="section__title reveal">Mempelai</h2>
+      <p class="section__lead reveal">Dengan rahmat Allah, kami akan melangsungkan pernikahan.</p>
+
+      <div class="couple">
+        <article class="person reveal">
+          <div class="arch"><img data-photo="groom.photo" data-label="groom.nick" alt="Foto mempelai pria" loading="lazy"></div>
+          <h3 data-text="groom.full"></h3>
+          <p class="muted" data-text="groom.parentsLine"></p>
+          <p data-text="groom.father"></p>
+          <p data-text="groom.mother"></p>
+        </article>
+
+        <div class="couple__amp reveal" aria-hidden="true">&amp;</div>
+
+        <article class="person reveal">
+          <div class="arch"><img data-photo="bride.photo" data-label="bride.nick" alt="Foto mempelai wanita" loading="lazy"></div>
+          <h3 data-text="bride.full"></h3>
+          <p class="muted" data-text="bride.parentsLine"></p>
+          <p data-text="bride.father"></p>
+          <p data-text="bride.mother"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. COUNTDOWN -->
+    <section id="countdown" class="section section--green countdown">
+      <h2 class="section__title reveal">Menuju hari bahagia</h2>
+      <div class="timer reveal" id="timer">
+        <div><b id="cdDays">00</b><span>Hari</span></div>
+        <div><b id="cdHours">00</b><span>Jam</span></div>
+        <div><b id="cdMins">00</b><span>Menit</span></div>
+        <div><b id="cdSecs">00</b><span>Detik</span></div>
+      </div>
+      <p class="countdown__msg reveal" id="cdMsg"></p>
+      <button class="btn btn--outline-light reveal" id="calBtn" type="button">Simpan di kalender</button>
+    </section>
+
+    <!-- 6. DETAIL ACARA -->
+    <section id="acara" class="section">
+      <h2 class="section__title reveal">Detail acara</h2>
+      <p class="section__lead reveal">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- 7. GALERI -->
+    <section id="galeri" class="section section--white">
+      <h2 class="section__title reveal">Galeri</h2>
+      <p class="section__lead reveal">Potongan perjalanan kami.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- 8. RSVP -->
+    <section id="rsvp" class="section">
+      <h2 class="section__title reveal">Konfirmasi kehadiran</h2>
+      <p class="section__lead reveal">Mohon konfirmasi agar kami dapat menyiapkan tempat untuk Anda.</p>
+
+      <form class="card form reveal" id="rsvpForm" novalidate>
+        <label for="rsvpName">Nama</label>
+        <input type="text" id="rsvpName" name="name" placeholder="Nama lengkap" autocomplete="name" required>
+
+        <fieldset>
+          <legend>Kehadiran</legend>
+          <div class="choice">
+            <input type="radio" id="rsvpYes" name="attend" value="Hadir" checked>
+            <label for="rsvpYes">Hadir</label>
+            <input type="radio" id="rsvpNo" name="attend" value="Tidak hadir">
+            <label for="rsvpNo">Tidak hadir</label>
+          </div>
+        </fieldset>
+
+        <label for="rsvpGuests">Jumlah tamu</label>
+        <select id="rsvpGuests" name="guests">
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+          <option value="5">5 orang</option>
+        </select>
+
+        <p class="form__error" id="rsvpError" role="alert"></p>
+        <button class="btn btn--green" type="submit">Kirim konfirmasi</button>
+      </form>
+    </section>
+
+    <!-- 9. UCAPAN & DOA -->
+    <section id="ucapan" class="section section--white">
+      <h2 class="section__title reveal">Ucapan dan doa</h2>
+      <p class="section__lead reveal">Tuliskan harapan terbaik untuk kami.</p>
+
+      <form class="card form reveal" id="wishForm" novalidate>
+        <label for="wishName">Nama</label>
+        <input type="text" id="wishName" placeholder="Nama Anda" autocomplete="name" maxlength="40" required>
+        <label for="wishText">Ucapan</label>
+        <textarea id="wishText" rows="4" placeholder="Tulis ucapan dan doa…" maxlength="400" required></textarea>
+        <p class="form__error" id="wishError" role="alert"></p>
+        <button class="btn btn--green" type="submit">Kirim ucapan</button>
+      </form>
+
+      <ul class="wishes" id="wishList"></ul>
+    </section>
+
+    <!-- 10. GIFT -->
+    <section id="gift" class="section">
+      <h2 class="section__title reveal">Hadiah pernikahan</h2>
+      <p class="section__lead reveal">Kehadiran dan doa Anda sudah cukup bagi kami. Jika ingin berbagi tanda kasih, Anda dapat mengirimkannya melalui:</p>
+      <div class="gifts" id="gifts"></div>
+      <div class="card gift-address reveal">
+        <h3>Kirim hadiah ke alamat</h3>
+        <p id="giftAddressName"></p>
+        <p class="muted" id="giftAddress"></p>
+        <button class="btn btn--outline" type="button" id="copyAddrBtn">Salin alamat</button>
+      </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="footer">
+      <svg class="orn orn--center"><use href="#branch"/></svg>
+      <p class="footer__thanks">Terima kasih atas doa dan kehadiran Anda.<br>Merupakan kebahagiaan bagi kami.</p>
+      <h2 class="footer__names"><span data-text="groom.nick"></span> <em>&amp;</em> <span data-text="bride.nick"></span></h2>
+      <p class="footer__date" data-text="dateShort"></p>
+      <small>Dibuat dengan cinta · Undangan digital</small>
+    </footer>
+  </main>
+
+  <!-- Navigasi bawah (mobile) -->
+  <nav class="nav" id="nav" aria-label="Navigasi undangan" hidden>
+    <a href="#home" class="active" aria-label="Beranda"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Beranda</span></a>
+    <a href="#mempelai" aria-label="Mempelai"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span>Mempelai</span></a>
+    <a href="#acara" aria-label="Acara"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 9h14M9 3v4M15 3v4"/></svg><span>Acara</span></a>
+    <a href="#galeri" aria-label="Galeri"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/></svg><span>Galeri</span></a>
+    <a href="#ucapan" aria-label="Ucapan"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Ucapan</span></a>
+  </nav>
+
+  <!-- Lightbox galeri -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox__close" id="lbClose" aria-label="Tutup">×</button>
+    <img id="lbImg" alt="Foto galeri">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
